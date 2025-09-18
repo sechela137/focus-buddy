@@ -1,4 +1,5 @@
 import React from 'react';
+import { ScrollView } from 'react-native';
 import { View } from 'react-native';
 import { Button, Text, Card, List, Divider, Chip, ProgressBar } from 'react-native-paper';
 import { useDevice } from '../context/DeviceContext';
@@ -32,6 +33,7 @@ const HomeScreen: React.FC = () => {
 
   return (
     <Screen>
+      <ScrollView contentContainerStyle={{ paddingBottom: 32 }} showsVerticalScrollIndicator={false}>
       {/* Greeting */}
       <View style={{ marginBottom: 12 }}>
         <Text variant="headlineSmall">Good {today.getHours() < 12 ? 'morning' : today.getHours() < 18 ? 'afternoon' : 'evening'}</Text>
@@ -134,6 +136,7 @@ const HomeScreen: React.FC = () => {
           </List.Section>
         </Card>
       )}
+      </ScrollView>
     </Screen>
   );
 }

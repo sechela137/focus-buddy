@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { Button, HelperText, Switch, Text, TextInput, Card, Divider, Chip } from 'react-native-paper';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { useRouter } from 'expo-router';
 import { RootStackParamList, Schedule } from '../types';
 import { useSchedules } from '../context/ScheduleContext';
 import Screen from '@/src/components/Screen';
@@ -9,6 +10,7 @@ import Screen from '@/src/components/Screen';
 export type AddEditScheduleScreenProps = NativeStackScreenProps<RootStackParamList, 'AddEditSchedule'>;
 
 const AddEditScheduleScreen: React.FC<AddEditScheduleScreenProps> = ({ route, navigation }) => {
+  const router = useRouter();
   const { scheduleId } = route.params || {};
   const { getSchedule, addSchedule, updateSchedule } = useSchedules();
   const existing = useMemo(() => (scheduleId ? getSchedule(scheduleId) : undefined), [scheduleId, getSchedule]);
@@ -21,6 +23,16 @@ const AddEditScheduleScreen: React.FC<AddEditScheduleScreenProps> = ({ route, na
   const [description, setDescription] = useState(existing?.description ?? '');
 
   const invalid = !title || !isValidTime(startTime) || !isValidTime(endTime);
+
+  const goBack = () => {
+    if (navigation && typeof (navigation as any).goBack === 'function') {
+      // Native stack navigation available
+      (navigation as any).goBack();
+    } else {
+      // Fallback for Expo Router screens
+      router.back();
+    }
+  };
 
   const onSave = async () => {
     const now = new Date();
@@ -47,7 +59,7 @@ const AddEditScheduleScreen: React.FC<AddEditScheduleScreenProps> = ({ route, na
         daysOfWeek: [],
       } as any);
     }
-    navigation.goBack();
+    goBack();
   };
 
   return (
@@ -111,7 +123,7 @@ const AddEditScheduleScreen: React.FC<AddEditScheduleScreenProps> = ({ route, na
         </Card.Content>
         <Divider />
         <Card.Actions>
-          <Button onPress={() => navigation.goBack()}>Cancel</Button>
+          <Button onPress={goBack}>Cancel</Button>
           <Button mode="contained" onPress={onSave} disabled={invalid}>
             Save
           </Button>

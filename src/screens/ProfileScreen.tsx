@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ScrollView } from 'react-native';
 import { View } from 'react-native';
 import { Button, Divider, List, Snackbar, Text, Card } from 'react-native-paper';
 import { useDevice } from '../context/DeviceContext';
@@ -14,6 +15,7 @@ const ProfileScreen: React.FC = () => {
 
   return (
     <Screen padded={false}>
+      <ScrollView contentContainerStyle={{ paddingBottom: 32 }} showsVerticalScrollIndicator={false}>
       <Card style={{ margin: 16, marginBottom: 8 }}>
         <List.Item title="User" description="john.doe@example.com" left={(p) => <List.Icon {...p} icon="account" />} />
       </Card>
@@ -78,6 +80,7 @@ const ProfileScreen: React.FC = () => {
       <Snackbar visible={!!snack} onDismiss={() => setSnack(null)} duration={2000}>
         {snack}
       </Snackbar>
+      </ScrollView>
     </Screen>
   );
 };

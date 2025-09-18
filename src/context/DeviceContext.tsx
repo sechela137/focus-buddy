@@ -15,8 +15,11 @@ interface DeviceContextType {
 
 const DeviceContext = createContext<DeviceContextType | undefined>(undefined);
 
-const SERVICE_UUID = '0000ffff-0000-1000-8000-00805f9b34fb';
-const SCHEDULES_CHARACTERISTIC_UUID = '0000ff01-0000-1000-8000-00805f9b34fb';
+import { FOCUSBUDDY_SERVICE_UUID, FOCUSBUDDY_COMMAND_CHAR_UUID } from '../services/BLEService';
+
+// Alias for clarity in this context
+const SERVICE_UUID = FOCUSBUDDY_SERVICE_UUID;
+const SCHEDULES_CHARACTERISTIC_UUID = FOCUSBUDDY_COMMAND_CHAR_UUID;
 
 export const DeviceProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const ble = useMemo(() => new BLEService(), []);

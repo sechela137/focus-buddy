@@ -1,9 +1,12 @@
 import React from 'react';
+import { ScrollView } from 'react-native';
+import HeartRateChart from '@/src/components/HeartRateChart';
 import { View } from 'react-native';
 import { Text, Card, ProgressBar, List } from 'react-native-paper';
 import Screen from '@/src/components/Screen';
 import { useTasks } from '../context/TaskContext';
 import { useSchedules } from '../context/ScheduleContext';
+import { useTelemetry } from '../context/TelemetryContext';
 
 const StatsScreen: React.FC = () => {
   const { tasks } = useTasks();
@@ -11,10 +14,33 @@ const StatsScreen: React.FC = () => {
   const completed = tasks.filter(t => t.completed).length;
   const total = tasks.length;
   const progress = total ? completed / total : 0;
+  const { samples } = useTelemetry();
+  const latest = samples.length ? samples[samples.length - 1] : undefined;
 
   return (
     <Screen>
+      <ScrollView contentContainerStyle={{ paddingBottom: 32 }} showsVerticalScrollIndicator={false}>
       <Text variant="headlineSmall" style={{ marginBottom: 12 }}>Stats</Text>
+
+      {/* Heart-rate chart */}
+      <Card style={{ marginBottom: 12 }}>
+        <Card.Content>
+          <HeartRateChart />
+        </Card.Content>
+      </Card>
+
+      {/* Latest values */}
+      {latest && (
+        <Card style={{ marginBottom: 12 }}>
+          <Card.Content>
+            <Text variant="titleMedium" style={{ marginBottom: 6 }}>Latest Reading</Text>
+            <List.Item title="BPM" right={() => <Text>{latest.bpm.toFixed(1)}</Text>} />
+            <List.Item title="Raw" right={() => <Text>{latest.raw}</Text>} />
+            <List.Item title="Voltage" right={() => <Text>{latest.voltage.toFixed(3)} V</Text>} />
+            <List.Item title="Distracted" right={() => <Text>{latest.distracted ? 'Yes' : 'No'}</Text>} />
+          </Card.Content>
+        </Card>
+      )}
 
       <Card style={{ marginBottom: 12 }}>
         <Card.Content>
@@ -44,6 +70,7 @@ const StatsScreen: React.FC = () => {
           </Text>
         </Card.Content>
       </Card>
+      </ScrollView>
     </Screen>
   );
 };

@@ -4,7 +4,7 @@
 #include <BLE2902.h>
 
 // =========== Pin Definitions ============
-#define SENSOR_PIN 25       // KY-039 analog signal pin
+#define SENSOR_PIN 34       // KY-039 analog signal pin (GPIO34)
 #define BUZZER_PIN 27       // GPIO to drive buzzer / sound device (active HIGH)
 
 // =========== Heart-rate Config ===========
@@ -48,6 +48,8 @@ class CommandCallbacks : public BLECharacteristicCallbacks {
 
 void setup() {
   Serial.begin(115200);
+  analogReadResolution(12);                 // 12-bit ADC (0-4095)
+  analogSetPinAttenuation(SENSOR_PIN, ADC_11db); // Full 0-3.3 V range
   pinMode(BUZZER_PIN, OUTPUT);
   digitalWrite(BUZZER_PIN, LOW);
 
@@ -63,7 +65,7 @@ void setup() {
 
   commandChar = fbService->createCharacteristic(
       FOCUSBUDDY_COMMAND_CHAR_UUID,
-      BLECharacteristic::PROPERTY_WRITE);
+      BLECharacteristic::PROPERTY_WRITE | BLECharacteristic::PROPERTY_WRITE_NR);
   commandChar->setCallbacks(new CommandCallbacks());
 
   fbService->start();

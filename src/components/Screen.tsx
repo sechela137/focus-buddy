@@ -13,7 +13,7 @@ export default function Screen({ children, style, padded = true, ...rest }: Scre
     <SafeAreaView style={{ flex: 1 }}>
       <View
         style={[
-          { flex: 1, paddingBottom: Math.max(insets.bottom, 10) },
+          { flex: 1, paddingBottom: Math.max(insets.bottom, 24) },
           padded ? { paddingHorizontal: 16, paddingTop: 16 } : null,
           style,
         ]}
