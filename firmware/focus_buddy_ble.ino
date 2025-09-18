@@ -4,7 +4,7 @@
 #include <BLE2902.h>
 
 // =========== Pin Definitions ============
-#define SENSOR_PIN 34       // KY-039 analog signal pin
+#define SENSOR_PIN 25       // KY-039 analog signal pin
 #define BUZZER_PIN 27       // GPIO to drive buzzer / sound device (active HIGH)
 
 // =========== Heart-rate Config ===========
